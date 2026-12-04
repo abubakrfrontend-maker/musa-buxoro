@@ -191,7 +191,7 @@ export function Receipt({ order }: { order: AdminOrder }) {
 
         <footer className="rcp__foot">
           <span>
-            @{contact.telegram} · {contact.phone}
+            {contact.telegram ? `@${contact.telegram} · ` : ''}{contact.phone}
           </span>
           <span>Xaridingiz uchun rahmat!</span>
         </footer>

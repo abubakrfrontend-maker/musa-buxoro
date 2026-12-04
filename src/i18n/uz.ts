@@ -373,6 +373,7 @@ export const uz = {
   'address.expandMap': 'Xaritani to‘liq ochish',
   'address.picked': 'Joylashuv belgilandi',
   'address.notPicked': 'Joylashuv hali belgilanmagan',
+  'address.outOfArea': 'Bu manzil Buxoro shahridan tashqarida. Hozircha faqat Buxoro shahri bo‘ylab yetkazamiz.',
   'address.name': 'Manzil nomi',
   'address.namePlaceholder': 'Masalan: Uy, Ishxona',
   'address.full': "To'liq manzil",
@@ -474,6 +475,7 @@ export const uz = {
    */
   'error.PRODUCT_GONE': 'Savatdagi mahsulotlardan biri endi mavjud emas',
   'error.ADDRESS_REQUIRED': 'Yetkazish manzilini tanlang yoki qo‘shing',
+  'error.OUT_OF_AREA': 'Hozircha faqat Buxoro shahri bo‘ylab yetkazib beramiz',
   'error.PRODUCT_PRICE': "Mahsulot narxi noto'g'ri, adminga murojaat qiling",
   'error.OUT_OF_STOCK': 'Savatdagi mahsulotlardan biri sotuvda qolmadi',
   'error.NOT_ENOUGH_STOCK': "Omborda yetarli miqdor yo'q — savatdagi sonni kamaytiring",

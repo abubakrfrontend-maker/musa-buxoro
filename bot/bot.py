@@ -1226,7 +1226,8 @@ async def cmd_contact(message: Message):
     c = db.get_contact_settings()
     await message.answer(tr.t(
         "contact", lang,
-        telegram=c["telegram"], phone=c["phone"],
+        telegram_line=tr.t("contact_tg", lang, telegram=c["telegram"]) if c["telegram"] else "",
+        phone=c["phone"],
         email=c["email"], city=c["address"], hours=c["workHours"],
     ))
 

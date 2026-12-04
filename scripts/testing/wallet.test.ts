@@ -19,12 +19,14 @@ check('walletUse: balans kam — balans', walletUse(5000, 60000, WALLET_DEFAULTS
 check('walletUse: buyurtma kichik — buyurtma summasi', walletUse(50000, 9000, WALLET_DEFAULTS) === 9000)
 check('walletUse: o‘chiq — 0', walletUse(50000, 60000, { ...WALLET_DEFAULTS, enabled: false }) === 0)
 
-const ADDR = 'Toshkent, Chilonzor 5'
+const ADDR = 'Buxoro, Bahouddin Naqshband 12'
+/** Buxoro shahri ichidagi nuqta — xizmat hududi tekshiruvidan o'tadi (api/_lib/service-area.ts). */
+const LOC = { lat: 39.7747, lng: 64.4286 }
 function seed(balance: number, price = 210000, extra: Record<string, unknown> = {}) {
   g.__sent = []
   g.__uid = '101'
   g.__data = {
-    'users/101': { id: 101, first_name: 'Aziza', addresses: [{ id: 'a1', address: ADDR }], walletBalance: balance, walletInit: true, ...extra },
+    'users/101': { id: 101, first_name: 'Aziza', addresses: [{ id: 'a1', address: ADDR, location: LOC }], walletBalance: balance, walletInit: true, ...extra },
     'products/1': { id: 1, name: 'Chuchvara', price, active: true, category: 'muz' },
     'settings/delivery': { fee: 10000, freeFrom: 0, minOrder: 0 },
   }

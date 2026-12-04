@@ -66,13 +66,13 @@ ADMIN_PANEL_URL = f"{MINI_APP_URL}/admin.html"
 
 # ── Kompaniya aloqa ma'lumotlari (bot javoblarida ko'rinadi) ──
 # Frontend tomonidagi nusxasi: src/config/brand.ts
-# TODO(BUXORO): Buxoro filialining raqami, emaili va Telegram'i (bot/.env)
+# bot/.env da qo'yilsa o'sha ustun; admin panel → «Biz bilan aloqa» undan ham ustun
 COMPANY_NAME     = "MUSA"
 COMPANY_TAGLINE  = "Muzlatilgan mahsulotlar"
-SUPPORT_PHONE    = _env("SUPPORT_PHONE", "+998 97 400 98 77")
+SUPPORT_PHONE    = _env("SUPPORT_PHONE", "+998 90 035 01 85")
 SUPPORT_EMAIL    = _env("SUPPORT_EMAIL", "abubakrfrontend@gmail.com")
-SUPPORT_TELEGRAM = _env("SUPPORT_TELEGRAM", "@for_name")
-COMPANY_CITY     = _env("COMPANY_CITY", "Buxoro, O'zbekiston")
+SUPPORT_TELEGRAM = _env("SUPPORT_TELEGRAM", "")  # bo'sh — Telegram qatori chiqmaydi
+COMPANY_CITY     = _env("COMPANY_CITY", "Buxoro shahri")
 WORK_HOURS       = _env("WORK_HOURS", "09:00 — 20:00")
 
 

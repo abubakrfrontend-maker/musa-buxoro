@@ -153,7 +153,7 @@ function WaybillPage({ order, company }: { order: AdminOrder; company: CompanySe
         <div>Rahbar{company.director ? `: ${company.director}` : ''}<span>imzo</span></div>
       </div>
       <p className="wb__stamp">M.O‘.</p>
-      <p className="wb__foot">Mahsulot soni va sifatiga e’tirozim yo‘q. · @{contact.telegram} · {contact.phone}</p>
+      <p className="wb__foot">Mahsulot soni va sifatiga e’tirozim yo‘q. · {contact.telegram ? `@${contact.telegram} · ` : ''}{contact.phone}</p>
     </div>
   )
 }

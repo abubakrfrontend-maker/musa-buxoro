@@ -8,7 +8,7 @@ import { BRAND } from './brand'
  */
 export type ContactInfo = {
   phone: string
-  /** Username, `@` siz: «for_name». */
+  /** Username, `@` siz: «for_name». Bo'sh bo'lishi mumkin — u holda ko'rsatilmaydi. */
   telegram: string
   email: string
   address: string

@@ -366,6 +366,7 @@ export const ru: Record<TranslationKey, string> = {
   'address.expandMap': 'Открыть карту на весь экран',
   'address.picked': 'Местоположение отмечено',
   'address.notPicked': 'Местоположение ещё не отмечено',
+  'address.outOfArea': 'Этот адрес за пределами Бухары. Пока доставляем только по городу Бухара.',
   'address.name': 'Название адреса',
   'address.namePlaceholder': 'Например: Дом, Работа',
   'address.full': 'Полный адрес',
@@ -463,6 +464,7 @@ export const ru: Record<TranslationKey, string> = {
   // Причины с сервера — ключ совпадает с кодом из `/api/*`
   'error.PRODUCT_GONE': 'Одного из товаров в корзине больше нет',
   'error.ADDRESS_REQUIRED': 'Выберите или добавьте адрес доставки',
+  'error.OUT_OF_AREA': 'Пока доставляем только по городу Бухара',
   'error.PRODUCT_PRICE': 'Неверная цена товара, свяжитесь с админом',
   'error.OUT_OF_STOCK': 'Один из товаров в корзине закончился',
   'error.NOT_ENOUGH_STOCK': 'На складе не хватает — уменьшите количество в корзине',

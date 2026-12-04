@@ -152,15 +152,18 @@ export function SupportPage({ onBack }: Props) {
       color: 'var(--brand)',
       bg: 'var(--brand-soft)',
     },
-    {
-      id: 'telegram',
-      icon: MessageCircle,
-      label: 'Telegram',
-      value: `@${contact.telegram}`,
-      href: telegramHref(contact.telegram),
-      color: '#0ea5e9',
-      bg: 'rgba(14,165,233,0.12)',
-    },
+    // Telegram ixtiyoriy: admin panelda bo'sh qoldirilsa karta ko'rinmaydi
+    ...(contact.telegram
+      ? [{
+          id: 'telegram',
+          icon: MessageCircle,
+          label: 'Telegram',
+          value: `@${contact.telegram}`,
+          href: telegramHref(contact.telegram),
+          color: 'var(--royal)',
+          bg: 'var(--royal-soft)',
+        }]
+      : []),
     {
       id: 'email',
       icon: Mail,
@@ -364,7 +367,9 @@ export function SupportPage({ onBack }: Props) {
                 className="shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold"
                 style={{ background: bg, color }}
               >
-                {lang === 'ru' ? 'Написать' : 'Yozish'}
+                {id === 'phone'
+                  ? (lang === 'ru' ? 'Позвонить' : 'Qo‘ng‘iroq')
+                  : (lang === 'ru' ? 'Написать' : 'Yozish')}
               </span>
             </a>
           ))}

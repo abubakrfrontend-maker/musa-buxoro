@@ -1,3 +1,4 @@
+import { isInServiceArea } from './_lib/service-area.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import {
   AWAITING_PAYMENT, LOW_STOCK_AT, bumpOrdersSignal, notifyLowStock, notifyNewOrder,
@@ -229,9 +230,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       // Manzil — mijozning SAQLANGAN manzillaridan biri bo'lishi shart (ilovada tanlanadi).
       // Formada eski matn qolib, manzil tanlanmasdan buyurtma ketib qolmasin.
       const savedAddresses = userSnap.data()?.addresses
-      const addressSaved = Array.isArray(savedAddresses) &&
-        savedAddresses.some((a: { address?: unknown } | null) => String(a?.address ?? '').trim().slice(0, 300) === order.customer.address)
-      if (!addressSaved) throw new Error('ADDRESS_REQUIRED')
+      const savedAddress = Array.isArray(savedAddresses)
+        ? savedAddresses.find((a: { address?: unknown } | null) => String(a?.address ?? '').trim().slice(0, 300) === order.customer.address)
+        : undefined
+      if (!savedAddress) throw new Error('ADDRESS_REQUIRED')
+      // Faqat Buxoro shahri bo'ylab yetkazamiz — manzil xaritadagi nuqtasi bo'yicha tekshiriladi
+      const point = (savedAddress as { location?: { lat?: unknown; lng?: unknown } }).location ?? order.customer.location
+      if (!isInServiceArea(point ? { lat: Number(point.lat), lng: Number(point.lng) } : null)) throw new Error('OUT_OF_AREA')
 
       const deliveryRef = db.collection('settings').doc('delivery')
       const deliverySnap = await tx.get(deliveryRef)
@@ -628,6 +633,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const messages: Record<string, string> = {
       PRODUCT_GONE: 'Savatdagi mahsulotlardan biri endi mavjud emas',
       ADDRESS_REQUIRED: 'Yetkazish manzilini tanlang yoki qo‘shing',
+      OUT_OF_AREA: 'Hozircha faqat Buxoro shahri bo‘ylab yetkazib beramiz',
       PRODUCT_PRICE: "Mahsulot narxi noto'g'ri, adminga murojaat qiling",
       PROMO_NOT_FOUND: 'Bunday promokod topilmadi',
       PROMO_INACTIVE: 'Promokod faol emas',

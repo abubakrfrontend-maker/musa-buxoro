@@ -35,16 +35,16 @@ export const BRAND = {
 
   /**
    * Mijozlar xizmati — standart; amaldagisi admin panelda (src/config/contact.ts).
-   * TODO(BUXORO): Buxoro filialining raqami, emaili va Telegram'i.
+   * Telegram bo'sh — Yordam sahifasida va bot javobida u qator ko'rinmaydi.
    */
-  phone: '+998 97 400 98 77',
-  phoneHref: 'tel:+998974009877',
+  phone: '+998 90 035 01 85',
+  phoneHref: 'tel:+998900350185',
   email: 'abubakrfrontend@gmail.com',
-  telegram: '@for_name',
-  telegramHref: 'https://t.me/for_name',
+  telegram: '',
+  telegramHref: '',
 
   /** Ish vaqti va manzil — bot javoblarida ham ishlatiladi. */
-  city: "Buxoro, O'zbekiston",
+  city: 'Buxoro shahri',
   workHours: '09:00 — 20:00',
 
   /** Xarita ochilganda ko'rinadigan nuqta — Buxoro markazi (Labi Hovuz atrofi). */

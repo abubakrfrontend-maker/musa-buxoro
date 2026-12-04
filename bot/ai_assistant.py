@@ -153,7 +153,8 @@ def _build_knowledge() -> tuple[str, dict]:
                   f"{_money(w['perOrderMax'])} gacha ishlatiladi. Bir kishi bir marta oladi.")
 
     c = db.get_contact_settings()
-    contact = (f"ALOQA: telefon {c['phone']}, Telegram {c['telegram']}, ish vaqti {c['workHours']}, manzil {c['address']}.")
+    tg = f", Telegram {c['telegram']}" if c['telegram'] else ""
+    contact = (f"ALOQA: telefon {c['phone']}{tg}, ish vaqti {c['workHours']}, manzil {c['address']}.")
 
     text = "\n".join([
         FAQ.replace("{bot}", BOT_USERNAME),

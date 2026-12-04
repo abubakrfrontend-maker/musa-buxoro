@@ -309,10 +309,15 @@ TEXTS = {
     "receipt_send": {"uz": "chek yuborish", "ru": "отправить чек"},
 
     # ── Aloqa va yordam ──
+    # Telegram bo'sh bo'lsa (settings/contact) bu qator umuman chiqmaydi
+    "contact_tg": {
+        "uz": "💬 <b>Mijozlar xizmati:</b> {telegram}\n",
+        "ru": "💬 <b>Служба поддержки:</b> {telegram}\n",
+    },
     "contact": {
         "uz": (
             "📞 <b>MUSA bilan bog'lanish:</b>\n\n"
-            "💬 <b>Mijozlar xizmati:</b> {telegram}\n"
+            "{telegram_line}"
             "📞 <b>Telefon raqam:</b> {phone}\n"
             "✉️ <b>Email:</b> {email}\n"
             "📍 <b>Manzil:</b> {city}\n"
@@ -321,7 +326,7 @@ TEXTS = {
         ),
         "ru": (
             "📞 <b>Связаться с MUSA:</b>\n\n"
-            "💬 <b>Служба поддержки:</b> {telegram}\n"
+            "{telegram_line}"
             "📞 <b>Телефон:</b> {phone}\n"
             "✉️ <b>Email:</b> {email}\n"
             "📍 <b>Адрес:</b> {city}\n"

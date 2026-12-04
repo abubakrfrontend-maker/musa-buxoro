@@ -13,6 +13,7 @@ import type { Address, UserProfile } from '../types/domain'
 import type { TranslationKey } from '../i18n'
 import { PageTitle } from '../components/layout/PageTitle'
 import { BRAND } from '../config/brand'
+import { isInServiceArea } from '../config/service-area'
 
 /**
  * Manzil nomi uchun tayyor variantlar.
@@ -137,6 +138,8 @@ export function AddressesPage({ profile, onBack, onNotify, intent = null, editId
   const [newFullAddress, setNewFullAddress] = useState(editTarget?.address ?? '')
   const [mapCenter, setMapCenter] = useState(editTarget?.location ?? CITY_CENTER)
   const [location, setLocation] = useState<{ lat: number; lng: number } | null>(editTarget?.location ?? null)
+  /** Belgilangan nuqta Buxoro shahridan tashqarida (src/config/service-area.ts). */
+  const outOfArea = location !== null && !isInServiceArea(location)
   const [locating, setLocating] = useState(false)
   /** Xaritadan manzil matni olinmoqda. */
   const [geocoding, setGeocoding] = useState(false)
@@ -310,6 +313,11 @@ export function AddressesPage({ profile, onBack, onNotify, intent = null, editId
     e.preventDefault()
     if (!newName.trim() || !newFullAddress.trim() || !location) {
       onNotify(t('address.fillAll'))
+      return
+    }
+    // Boshqa viloyat yoki uzoq tuman — saqlanmaydi (server ham buyurtmani qabul qilmaydi)
+    if (!isInServiceArea(location)) {
+      onNotify(t('address.outOfArea'))
       return
     }
 
@@ -636,9 +644,9 @@ export function AddressesPage({ profile, onBack, onNotify, intent = null, editId
 
               <p
                 className="mt-2 text-center text-xs font-bold"
-                style={{ color: location ? 'var(--brand)' : 'var(--faint)' }}
+                style={{ color: location ? (outOfArea ? 'var(--danger)' : 'var(--brand)') : 'var(--faint)' }}
               >
-                {location ? t('address.picked') : t('address.notPicked')}
+                {location ? (outOfArea ? t('address.outOfArea') : t('address.picked')) : t('address.notPicked')}
               </p>
               <p className="mt-1 text-center text-xs" style={{ color: 'var(--faint)' }}>
                 {t('address.mapHint')}
