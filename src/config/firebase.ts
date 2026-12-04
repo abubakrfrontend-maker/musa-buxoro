@@ -9,7 +9,10 @@
  * Firebase Console → ⚙️ Project Settings → General → "Your apps" →
  * Web app → SDK setup and configuration → Config.
  *
- * Buxoro loyihasi: `ecommercy-restoran`.
+ * Buxoro loyihasi: `ecommercy-restoran`. ID Firebase'da o'zgarmaydi —
+ * loyiha avval restoran uchun ishlatilgan, 2026-12 da MUSA Buxoroga
+ * o'tkazildi. Ko'rinadigan nomini Console → Project settings → «Project
+ * name» da «MUSA Buxoro» qilish mumkin; bu ID'ga ta'sir qilmaydi.
  *
  * DIQQAT: bu yerdagi projectId bot ishlatadigan service account
  * (bot/config.py → FIREBASE_KEY_FILE) bilan BIR XIL loyihaga tegishli
