@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Directory for instrumented code leveraged by Istanbul
+coverage
+
+# Dependency directories
+node_modules/
+
+# Production build
+dist/
+
+# Firebase private keys
+*-firebase-adminsdk-*.json
+*.pem
+
+# Environment variables
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+
+# Bot: yozilmay qolgan START navbati
+bot/pending_starts.jsonl
+
+# Railway server bundle
+server-dist/
+railway.env
+
+# Katalog nusxasi (scripts/copy-catalog.mjs export) — ichki narx va Linko bog'lamalari bor
+catalog-export.json
+
+# Dizayn skrinshotlari (ko'rish uchun)
+design-shots/

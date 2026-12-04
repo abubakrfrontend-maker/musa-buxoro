@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ══════════════════════════════════════════════════════════════
+   MUSA BUXORO — uslublar ro'yxati
+
+   Tartib muhim: keyingi fayl oldingisining ustidan yozadi.
+
+     tokens.css   — ranglar, shriftlar, radius, soya, naqsh (yagona manba)
+     legacy.css   — hali qayta chizilmagan bo'limlar (kuryer sahifasi,
+                    xarita, konkurs…); ular tokenlar orqali yangi
+                    palitraga o'tgan
+     qolganlari   — «Buxoro ko'ki» dizayni, ekranlar bo'yicha
+
+   Admin panel ham shu faylni import qiladi (src/admin/admin.css) —
+   tokenlar ikkala ilovada bir xil.
+   ══════════════════════════════════════════════════════════════ */
+@import "./styles/tokens.css";
+@import "./styles/legacy.css";
+@import "./styles/shell.css";
+@import "./styles/home.css";
+@import "./styles/product.css";
+@import "./styles/catalog.css";
+@import "./styles/cart.css";
+@import "./styles/checkout.css";
+@import "./styles/account.css";

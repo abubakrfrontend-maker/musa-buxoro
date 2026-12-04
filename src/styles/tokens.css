@@ -1,0 +1,347 @@
+/* ══════════════════════════════════════════════════════════════
+   MUSA BUXORO — DIZAYN TOKENLARI («Buxoro ko'ki»)
+
+   Palitra Buxoro koshinlaridan va MUSA logosidan:
+     lojuvard  #1D3FAE — asosiy (logodagi ko'k yozuv, gumbaz ko'ki)
+     za'faron  #F6C544 — aksent (logodagi sariq plita)
+     firuza    #0B7C80 — uchinchi rang (koshin firuzasi)
+     ganch     #F7F1E6 — fon (iliq, qog'ozdek)
+     sopol     #D4512A — chegirma va ogohlantirish (terrakota)
+
+   Shriftlar: sarlavha — Playfair Display, matn — Onest
+   (index.html da Google Fonts orqali ulanadi).
+
+   Barcha ranglar shu yerda. Komponentlarda hex yozilmaydi —
+   faqat var(--...) yoki Tailwind utilitasi (bg-surface, text-ink).
+   Shu tufayli qorong'i rejim bitta blokda hal bo'ladi.
+
+   Uch holat qo'llab-quvvatlanadi:
+   1. :root                          — yorug' (asosiy)
+   2. prefers-color-scheme: dark     — tizim qorong'i, tanlov qilinmagan
+   3. [data-theme="dark"|"light"]    — aniq tanlov (Profil → tema)
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Klaviatura balandligi — use-keyboard-inset.ts yozadi */
+  --kb: 0px;
+
+  /* Yuzalar — iliq «ganch» fon ustida oq kartalar */
+  --bg: #f7f1e6;
+  --surface: #ffffff;
+  --surface-2: #fcf8f0;
+  --surface-3: #f2ead9;
+  /* Mahsulot rasmi qutisi: oq fonli foto shu tusga `multiply` bilan
+     qo'shiladi (styles/product.css → .product-image) */
+  --tile: #faf5ea;
+  --tile-blend: multiply;
+
+  /* Matn — siyoh ko'k, sof qora emas */
+  --ink: #16204a;
+  --ink-2: #2e3a68;
+  --muted: #6a7195;
+  --faint: #9aa0bb;
+
+  /* Chegaralar — fon bilan bir oilada, iliq */
+  --line: #e9e0cd;
+  --line-soft: #f1ead9;
+
+  /* Brend — lojuvard */
+  --brand: #1d3fae;
+  --brand-strong: #152f88;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8edfb;
+  --brand-soft-2: #d5def8;
+  --brand-line: #b6c4ef;
+
+  /* Aksent — za'faron. Matn uchun to'q variant (--gold): yorqin sariq
+     oq fonda o'qilmaydi. Quyish uchun — --gold-bright. */
+  --gold: #946400;
+  --gold-strong: #764f00;
+  --gold-bright: #f6c544;
+  --gold-deep: #eeb021;
+  --gold-soft: #fdf3d3;
+  --gold-line: #f1dc9b;
+
+  /* Katalog chiplari (eski nomlar — mos kelishi uchun qoldirilgan) */
+  --pill-1: #f6c544;
+  --pill-2: #eeb021;
+  --pill-ink: #3d2c00;
+
+  /* Uchinchi rang — firuza */
+  --royal: #0b7c80;
+  --royal-strong: #086367;
+  --royal-ink: #ffffff;
+  --royal-soft: #dcf3f1;
+  --royal-line: #a8dedb;
+  --royal-bright: #1ab0ac;
+
+  /* Sopol (terrakota) — chegirma nishonlari */
+  --clay: #d4512a;
+  --clay-strong: #b23f1d;
+  --clay-ink: #ffffff;
+  --clay-soft: #fbe8e0;
+
+  /* Tun — pastki menyu va to'q yuzalar */
+  --night: #121b44;
+  --night-2: #1a2658;
+  --night-ink: #ffffff;
+  --night-muted: #a9b3dc;
+
+  /* Semantik */
+  --success: #1a8754;
+  --success-soft: #e2f4ea;
+  --warning: #946400;
+  --warning-soft: #fdf3d3;
+  --danger: #cf3a2c;
+  --danger-soft: #fcebe8;
+  --info: #1d3fae;
+  --info-soft: #e8edfb;
+
+  /* Radiuslar — uchta pog'ona, aralashtirilmaydi */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* Soyalar — siyoh ko'k tusli, yumshoq */
+  --shadow-sm: 0 1px 2px rgb(22 32 74 / 0.05), 0 1px 3px rgb(22 32 74 / 0.04);
+  --shadow-md: 0 2px 6px rgb(22 32 74 / 0.05), 0 10px 24px rgb(22 32 74 / 0.08);
+  --shadow-lg: 0 6px 12px rgb(22 32 74 / 0.06), 0 22px 44px rgb(22 32 74 / 0.14);
+  --shadow-brand: 0 8px 22px rgb(29 63 174 / 0.32);
+  --shadow-gold: 0 8px 20px rgb(238 176 33 / 0.38);
+
+  /* Tepadagi tus — sahifa boshidagi «qum» band, ostida naqsh.
+     Telegram paneli ham `--tint-top` ga bo'yaladi (utils/theme.ts). */
+  --tint-top: #efe4cb;
+  --tint-mid: #f4ecda;
+  /* Naqsh chiziqlari rangi (tepa band, hero, bo'sh holatlar) */
+  --ornament: rgb(29 63 174 / 0.13);
+
+  /* «Shisha» tugma — tus ustida turadigan orqaga tugmasi */
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-line: rgb(255 255 255 / 0.95);
+  --glass-shadow: 0 1px 2px rgb(22 32 74 / 0.06), 0 6px 16px rgb(22 32 74 / 0.08);
+
+  /* Telegram xavfsiz zonasi (JS to'ldiradi) */
+  --safe-bottom: 0px;
+  --safe-top: 0px;
+
+  /*
+   * Girih — sakkiz qirrali yulduz to'ri (Buxoro koshinlari naqshi).
+   * Niqob (mask) sifatida ishlatiladi: rang elementning `background`
+   * idan olinadi, shu sabab bitta naqsh har qanday tokenda chiziladi.
+   */
+  --girih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpolygon points='92.24,92.24 27.76,92.24 27.76,27.76 92.24,27.76'/%3E%3Cpolygon points='60,105.6 14.4,60 60,14.4 105.6,60'/%3E%3Cpolygon points='83.17,69.6 69.6,83.17 50.4,83.17 36.83,69.6 36.83,50.4 50.4,36.83 69.6,36.83 83.17,50.4'/%3E%3Cpath d='M0 0L14.4 14.4M120 0L105.6 14.4M0 120L14.4 105.6M120 120L105.6 105.6M60 0V14.4M60 120V105.6M0 60H14.4M120 60H105.6'/%3E%3C/g%3E%3C/svg%3E");
+
+  /*
+   * Toq — uchi o'tkir arka (Buxoro toqlari, mehrob). Niqob sifatida:
+   * `mask-size: 100% 100%` bilan har qanday o'lchamga cho'ziladi.
+   */
+  --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M0 150V58C0 30 24 16 50 0c26 16 50 30 50 58v92z'/%3E%3C/svg%3E");
+
+  /* Sakkiz qirrali yulduz — chegirma nishoni (clip-path) */
+  --star8: polygon(50% 0%, 61.5% 22.3%, 85.4% 14.6%, 77.7% 38.5%, 100% 50%, 77.7% 61.5%, 85.4% 85.4%, 61.5% 77.7%, 50% 100%, 38.5% 77.7%, 14.6% 85.4%, 22.3% 61.5%, 0% 50%, 22.3% 38.5%, 14.6% 14.6%, 38.5% 22.3%);
+
+  color-scheme: light;
+}
+
+/*
+ * Qorong'i palitra bir marta yoziladi va ikki selektorda qayta
+ * ishlatiladi: tizim tanlovi (media) va aniq tanlov (data-theme).
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1122;
+    --surface: #151c36;
+    --surface-2: #1b2342;
+    --surface-3: #232d52;
+    /* Qorong'i temada rasm qutisi oq, aralashtirish yo'q */
+    --tile: #ffffff;
+    --tile-blend: normal;
+
+    --ink: #eef1fb;
+    --ink-2: #c9d0e8;
+    --muted: #8f98ba;
+    --faint: #6f789b;
+
+    --line: #29335a;
+    --line-soft: #1e2748;
+
+    --brand: #7f9dff;
+    --brand-strong: #6a8af5;
+    --brand-ink: #0b1230;
+    --brand-soft: #1a2550;
+    --brand-soft-2: #202d60;
+    --brand-line: #2f3f80;
+
+    --gold: #f6c544;
+    --gold-strong: #e0ae2c;
+    --gold-bright: #f6c544;
+    --gold-deep: #eeb021;
+    --gold-soft: #2c2410;
+    --gold-line: #4a3b17;
+
+    --pill-1: #f6c544;
+    --pill-2: #eeb021;
+    --pill-ink: #3d2c00;
+
+    --royal: #4fd0cb;
+    --royal-strong: #38b9b4;
+    --royal-ink: #04201f;
+    --royal-soft: #10302f;
+    --royal-line: #1c4a48;
+    --royal-bright: #1ab0ac;
+
+    --clay: #ff8a66;
+    --clay-strong: #f0714a;
+    --clay-ink: #2a0d04;
+    --clay-soft: #36190f;
+
+    --night: #080c1b;
+    --night-2: #1b2342;
+    --night-ink: #ffffff;
+    --night-muted: #8f98ba;
+
+    --success: #4fd08f;
+    --success-soft: #11291c;
+    --warning: #f6c544;
+    --warning-soft: #2c2410;
+    --danger: #f47a6c;
+    --danger-soft: #331a17;
+    --info: #7f9dff;
+    --info-soft: #1a2550;
+
+    /* Qorong'i rejimda tus berilmaydi — fon allaqachon to'q */
+    --tint-top: transparent;
+    --tint-mid: transparent;
+    --ornament: rgb(127 157 255 / 0.12);
+    --glass-bg: rgb(255 255 255 / 0.07);
+    --glass-line: rgb(255 255 255 / 0.12);
+    --glass-shadow: none;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+    --shadow-brand: 0 6px 20px rgb(0 0 0 / 0.5);
+    --shadow-gold: 0 6px 18px rgb(0 0 0 / 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  /* Media blokidagi bilan bir xil bo'lishi shart: tizim temasi yorug',
+     mijoz esa ilovada qorong'ini tanlagan holatda aynan shu blok ishlaydi. */
+  --bg: #0c1122;
+  --surface: #151c36;
+  --surface-2: #1b2342;
+  --surface-3: #232d52;
+  /* Qorong'i temada rasm qutisi oq, aralashtirish yo'q */
+  --tile: #ffffff;
+  --tile-blend: normal;
+
+  --ink: #eef1fb;
+  --ink-2: #c9d0e8;
+  --muted: #8f98ba;
+  --faint: #6f789b;
+
+  --line: #29335a;
+  --line-soft: #1e2748;
+
+  --brand: #7f9dff;
+  --brand-strong: #6a8af5;
+  --brand-ink: #0b1230;
+  --brand-soft: #1a2550;
+  --brand-soft-2: #202d60;
+  --brand-line: #2f3f80;
+
+  --gold: #f6c544;
+  --gold-strong: #e0ae2c;
+  --gold-bright: #f6c544;
+  --gold-deep: #eeb021;
+  --gold-soft: #2c2410;
+  --gold-line: #4a3b17;
+
+  --pill-1: #f6c544;
+  --pill-2: #eeb021;
+  --pill-ink: #3d2c00;
+
+  --royal: #4fd0cb;
+  --royal-strong: #38b9b4;
+  --royal-ink: #04201f;
+  --royal-soft: #10302f;
+  --royal-line: #1c4a48;
+  --royal-bright: #1ab0ac;
+
+  --clay: #ff8a66;
+  --clay-strong: #f0714a;
+  --clay-ink: #2a0d04;
+  --clay-soft: #36190f;
+
+  --night: #080c1b;
+  --night-2: #1b2342;
+  --night-ink: #ffffff;
+  --night-muted: #8f98ba;
+
+  --success: #4fd08f;
+  --success-soft: #11291c;
+  --warning: #f6c544;
+  --warning-soft: #2c2410;
+  --danger: #f47a6c;
+  --danger-soft: #331a17;
+  --info: #7f9dff;
+  --info-soft: #1a2550;
+
+  --tint-top: transparent;
+  --tint-mid: transparent;
+  --ornament: rgb(127 157 255 / 0.12);
+  --glass-bg: rgb(255 255 255 / 0.07);
+  --glass-line: rgb(255 255 255 / 0.12);
+  --glass-shadow: none;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+  --shadow-brand: 0 6px 20px rgb(0 0 0 / 0.5);
+  --shadow-gold: 0 6px 18px rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+}
+
+/* Tokenlarni Tailwind utilitalariga bog'laymiz:
+   bg-surface, text-ink, border-line, text-brand va h.k. */
+@theme inline {
+  /* Onest — matn shrifti (lotin + kirill, oʻ gʻ to'g'ri chiqadi) */
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Playfair Display — sarlavhalar va logotip yozuvi */
+  --font-display: "Playfair Display", "Onest", ui-serif, Georgia, serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-bright: var(--gold-bright);
+  --color-royal: var(--royal);
+  --color-royal-strong: var(--royal-strong);
+  --color-royal-soft: var(--royal-soft);
+  --color-royal-line: var(--royal-line);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-night: var(--night);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}

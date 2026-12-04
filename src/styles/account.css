@@ -1,0 +1,297 @@
+/* ══════════════════════════════════════════════════════════════
+   MUSA Buxoro — buyurtmalar va profil: yorliqlar, buyurtma kartasi,
+   profil kartasi, statistika, sozlamalar ro'yxati.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ====== Buyurtma kartasi ====== */
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 22px;
+  padding: 1.1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.order-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* ====== Buyurtmalar: holat yorliqlari — dumaloq chiplar ====== */
+.order-tabs {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  margin-top: 1.1rem;
+  padding: 0.15rem 1.25rem 0.6rem;
+}
+@media (min-width: 640px) {
+  .order-tabs { padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+.tab {
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 0.55rem 1rem;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.1;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tab:hover { border-color: var(--brand-line); }
+.tab.active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-strong) 100%);
+  color: var(--brand-ink);
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgb(29 63 174 / 0.26);
+}
+
+/* ====== Profil kartasi ====== */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.profile-card:active { transform: scale(0.99); }
+/* Rasm atrofida za'faron halqa */
+.profile-card__avatar {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: 0 0 0 2px var(--gold-bright);
+}
+.profile-card__name {
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-card__phone {
+  margin-top: 0.15rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-card__go {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* ====== Statistika (jami / jarayonda / yetkazildi) ====== */
+.stat-card {
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  padding: 0.9rem 0.5rem;
+  background: var(--surface);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.stat-card__value {
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.stat-card__label {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ====== Sozlamalar ro'yxati ====== */
+.list-card {
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  padding: 0.25rem 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.profile-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.85rem;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 0.85rem 0;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  transition: opacity 0.2s ease;
+}
+.profile-option:active { opacity: 0.6; }
+/* Ikonka — lojuvard tusli «squircle» */
+.profile-option > span:first-child {
+  border-radius: 14px;
+}
+
+/* ====== «Dasturchi haqida» (Yordam sahifasi oxirida) ======
+   To'q «tun» kartasi — do'konning oq aloqa kartalaridan ataylab
+   ajralib turadi: bu mijozlar xizmati emas, ilovani yasagan jamoa.
+   Matn har ikkala temada ham oq, shu bois ichida aniq ranglar. */
+.dev-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 26px;
+  padding: 1.25rem;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgb(246 197 68 / 0.2) 0%, transparent 55%),
+    linear-gradient(140deg, var(--night-2) 0%, var(--night) 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 34px rgb(10 16 44 / 0.28);
+}
+/* Girih — o'ng tomonda, chapga qarab so'nadi */
+.dev-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.1);
+  -webkit-mask: var(--girih) 100% 0 / 72px 72px repeat, linear-gradient(90deg, transparent 20%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask: var(--girih) 100% 0 / 72px 72px repeat, linear-gradient(90deg, transparent 20%, #000 100%);
+  mask-composite: intersect;
+}
+
+.dev-card__head { display: flex; align-items: center; gap: 0.85rem; }
+.dev-card__icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffd65c 0%, #f1b01f 100%);
+  color: #16204a;
+  box-shadow: 0 8px 18px rgb(238 176 33 / 0.32);
+}
+.dev-card__eyebrow {
+  color: #f6c544;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.dev-card__name {
+  margin-top: 0.15rem;
+  overflow: hidden;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dev-card__handle {
+  margin-top: 0.15rem;
+  color: rgb(255 255 255 / 0.62);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.dev-card__about {
+  margin-top: 0.95rem;
+  color: rgb(255 255 255 / 0.86);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.dev-card__services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dev-card__services li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--r-pill);
+  padding: 0.32rem 0.7rem 0.32rem 0.55rem;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.dev-card__services svg { color: #f6c544; }
+
+/* Telefonda tugmalar ustma-ust: «Telegramda yozish» va to'liq raqam
+   yonma-yon sig'maydi (335px kartada matn tugmadan chiqib ketardi) */
+.dev-card__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+}
+@media (min-width: 480px) {
+  .dev-card__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.dev-card__btn {
+  display: inline-flex;
+  min-width: 0;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1.5px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--r-pill);
+  padding: 0 0.75rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+.dev-card__btn svg { flex-shrink: 0; }
+.dev-card__btn:hover { background: rgb(255 255 255 / 0.1); }
+.dev-card__btn:active { transform: scale(0.97); }
+.dev-card__btn--primary {
+  border-color: transparent;
+  background: linear-gradient(145deg, #ffd65c 0%, #f1b01f 100%);
+  color: #16204a;
+  box-shadow: 0 8px 18px rgb(238 176 33 / 0.3);
+}
+.dev-card__btn--primary:hover { background: linear-gradient(145deg, #ffd65c 0%, #f1b01f 100%); filter: brightness(1.05); }
