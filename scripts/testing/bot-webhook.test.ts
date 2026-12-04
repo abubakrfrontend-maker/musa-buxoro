@@ -1,12 +1,15 @@
 /**
- * Vercel'dagi bot webhook (api/bot.ts): /start → salomlashish + «Katalogni ochish» web_app tugmasi.
+ * Vercel'dagi bot webhook (api/_lib/bot-webhook.ts, /api/bot → /api/ping?bot=1): /start → salomlashish + «Katalogni ochish» web_app tugmasi.
  *   node --experimental-strip-types --no-warnings --import ./scripts/testing/register.mjs ./scripts/testing/bot-webhook.test.ts
  */
 export {}
 const g = globalThis as any
 process.env.BOT_TOKEN = '123:TEST'
 process.env.MINI_APP_URL = 'https://musa-buxoro.vercel.app'
-const { default: handler, webhookSecret } = await import('../../api/bot.ts')
+const { default: ping } = await import('../../api/ping.ts')
+const { webhookSecret } = await import('../../api/_lib/bot-webhook.ts')
+// Vercel'dagidek: /api/bot → /api/ping?bot=1 (vercel.json)
+const handler = (req: any, res: any) => ping({ ...req, query: { bot: '1' } }, res)
 
 const failures: string[] = []
 function check(name: string, cond: boolean, extra: unknown = '') {

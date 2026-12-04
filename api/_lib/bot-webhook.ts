@@ -1,10 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { createHash } from 'node:crypto'
-import { escapeHtml, telegramCall } from './_lib/telegram.js'
-import { DEFAULT_SITE_URL } from './_lib/site.js'
+import { escapeHtml, telegramCall } from './telegram.js'
+import { DEFAULT_SITE_URL } from './site.js'
 
 /**
- * POST /api/bot — Telegram webhook: Python bot (bot/bot.py) ishlamayotganda
+ * POST /api/bot — Telegram webhook (vercel.json: /api/bot → /api/ping?bot=1;
+ * Vercel Hobby rejasida 12 tadan ortiq funksiya bo'lmaydi, shuning uchun alohida
+ * fayl emas, ping funksiyasi orqali chaqiriladi): Python bot (bot/bot.py) ishlamayotganda
  * ham /start bosilsa salomlashish va «Katalogni ochish» inline tugmasi chiqadi.
  *
  * Ulash (bir marta): node scripts/set-webhook.mjs https://<domen>
@@ -67,7 +69,7 @@ function startSource(text: string): string | null {
 
 /** Trafik manbasi — admin panel → «Manbalar». Xato bo'lsa ham javob baribir ketadi. */
 async function recordStart(user: TgUser, source: string) {
-  const { adminDb } = await import('./_lib/firebase-admin.js')
+  const { adminDb } = await import('./firebase-admin.js')
   const db = await adminDb()
   const now = new Date().toISOString()
   const ref = db.collection('users').doc(String(user.id))
@@ -85,7 +87,7 @@ async function recordStart(user: TgUser, source: string) {
   await db.collection('start_events').add({ telegramUserId: user.id, source, isNewUser: isNew, createdAt: now })
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export async function botWebhook(req: VercelRequest, res: VercelResponse) {
   // Telegram har doim POST qiladi; brauzerdan ochilsa — oddiy holat sahifasi
   if (req.method !== 'POST') return res.status(200).json({ ok: true, bot: 'webhook' })
 

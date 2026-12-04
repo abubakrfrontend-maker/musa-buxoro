@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/bot",
+      "destination": "/api/ping?bot=1"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },

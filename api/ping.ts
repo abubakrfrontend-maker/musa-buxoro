@@ -9,6 +9,15 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
  * Kalitlarning O'ZINI qaytarmaydi — faqat mavjudligini va uzunligini.
  */
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
+  /*
+   * Telegram webhook ham shu funksiya orqali: vercel.json → /api/bot → /api/ping?bot=1.
+   * Vercel Hobby rejasida bitta deployda 12 tadan ortiq funksiya bo'lmaydi —
+   * alohida api/bot.ts qo'shilganda deploy yiqilgan edi.
+   */
+  if (_req.query?.bot) {
+    const { botWebhook } = await import('./_lib/bot-webhook.js')
+    return botWebhook(_req, res)
+  }
   const botToken = process.env.BOT_TOKEN || ''
   const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT || ''
 
