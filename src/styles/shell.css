@@ -388,6 +388,11 @@
 }
 .nav-item > span:last-of-type { white-space: nowrap; }
 .nav-item:active { transform: scale(0.93); }
+/* Telegram Desktop bosilgan tugmaga ham :focus-visible beradi — menyuda
+   to'rtburchak ramka qolib ketardi. Tanlangan bo'lim baribir za'faron
+   chiziqcha bilan ko'rinadi. */
+.nav-item:focus-visible { outline: none; }
+.nav-item:focus-visible > span:last-of-type { text-decoration: underline; text-underline-offset: 3px; }
 .nav-item.active { color: var(--night-ink); font-weight: 700; }
 /* Tanlangan bo'lim ostida za'faron chiziqcha */
 .nav-item.active::after {
