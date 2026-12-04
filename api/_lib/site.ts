@@ -16,9 +16,9 @@ const handle = (value: string | undefined, fallback: string) =>
 
 /**
  * Saytning asosiy manzili — env (MINI_APP_URL / ADMIN_PANEL_URL) bo'lmasa
- * shu ishlatiladi. TODO(BUXORO): yangi domen (oxirida `/` siz).
+ * shu ishlatiladi (oxirida `/` siz).
  */
-export const DEFAULT_SITE_URL = 'https://YANGI-DOMEN.example'
+export const DEFAULT_SITE_URL = 'https://musa-buxoro.vercel.app'
 
 /** Botning username'i (`@` siz). Env: BOT_USERNAME. */
 export const BOT_USERNAME = handle(process.env.BOT_USERNAME, 'musabuxoro_bot')

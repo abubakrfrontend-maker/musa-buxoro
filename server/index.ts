@@ -17,6 +17,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import adminAction from '../api/admin/action.js'
 import adminSession from '../api/admin/session.js'
 import auth from '../api/auth.js'
+import bot from '../api/bot.js'
 import courier from '../api/courier.js'
 import linkoCron from '../api/linko-cron.js'
 import orderCancel from '../api/order-cancel.js'
@@ -32,6 +33,7 @@ const ROUTES: Record<string, Handler> = {
   '/api/admin/action': adminAction,
   '/api/admin/session': adminSession,
   '/api/auth': auth,
+  '/api/bot': bot,
   '/api/courier': courier,
   '/api/linko-cron': linkoCron,
   '/api/order-cancel': orderCancel,
