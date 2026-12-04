@@ -42,3 +42,6 @@ catalog-export.json
 
 # Dizayn skrinshotlari (ko'rish uchun)
 design-shots/
+
+# Vercel env (maxfiy: token va Firebase kaliti)
+vercel.env
